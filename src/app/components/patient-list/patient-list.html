@@ -1,0 +1,153 @@
+<div class="taster-screenai-container1">
+  <div class="taster-screenai-thq-listing-elm">
+    <div class="taster-screenai-layout">
+      <!-- SIDEBAR -->
+      <app-sidebar class="sidebar-menu"></app-sidebar>
+
+      <!-- MAIN CONTENT -->
+      <main class="taster-screenai-main taster-screenai-thq-frame109-elm">
+        <!-- Top welcome bar -->
+        <section class="taster-screenai-thq-frame427320064-elm">
+          <span class="taster-screenai-thq-text-elm13">
+            <span class="taster-screenai-thq-text-elm14">Welcome to</span>
+            <span style="color:#24ACD3;"> Docli</span>
+          </span>
+        <div class="taster-screenai-thq-group171-elm">
+  <!-- notification icon -->
+  <img src="/assets/external/vector11811-n4i1p.svg" alt="Vector11811"
+    class="taster-screenai-thq-vector1-elm" />
+
+  <!-- profile circle -->
+  <div class="taster-screenai-profile-circle">M</div>
+
+  <!-- notification bell -->
+  <div class="taster-screenai-thq-icon-elm2">
+    <div class="taster-screenai-thq-icon-elm3">
+      <img src="/assets/external/combinedshape1811-vx0p.svg" alt="CombinedShape1811"
+        class="taster-screenai-thq-combined-shape-elm" />
+      <img src="/assets/external/rectangle231812-z3k-200h.png" alt="Rectangle231812"
+        class="taster-screenai-thq-rectangle23-elm" />
+    </div>
+    <img src="/assets/external/oval1812-mbx.svg" alt="Oval1812"
+      class="taster-screenai-thq-oval-elm1" />
+  </div>
+</div>
+
+        </section>
+
+        <!-- Title + Add New Patient -->
+        <section class="taster-screenai-thq-frame427320063-elm">
+          <div class="taster-screenai-container2">
+            <div class="taster-screenai-container3">
+              <!-- empty as in your code -->
+            </div>
+            <span class="taster-screenai-thq-text-elm16">Patients List</span>
+          </div>
+          <div class="taster-screenai-thq-frame34-elm">
+            <button class="taster-screenai-thq-button-elm" type="button" (click)="onAddNewPatient()">
+              <img src="/assets/external/plus1813-oy37.svg" alt="Plus1813" class="taster-screenai-thq-plus-elm" />
+              <span class="taster-screenai-thq-text-elm17">
+                Add New Patient
+              </span>
+            </button>
+          </div>
+        </section>
+
+
+        <!-- Card: Patients list -->
+        <section class="taster-screenai-card">
+          <!-- Search + headers + table -->
+          <div class="taster-screenai-table-wrapper">
+            <!-- Search bar -->
+            <div class="taster-screenai-thq-search-bar-elm">
+              <div class="taster-screenai-thq-search-elm">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                  stroke="#555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </div>
+
+              <input type="text" class="taster-screenai-search-input" placeholder="Search Patient" [value]="searchTerm"
+                (input)="onSearch($any($event.target).value)" />
+            </div>
+
+            <!-- Headers -->
+            <div class="taster-screenai-table-header">
+              <span class="taster-screenai-thq-text-elm34">Patient Name</span>
+              <span class="taster-screenai-thq-text-elm37">Visit Date</span>
+              <span class="taster-screenai-thq-text-elm35">
+                Patient Complaints
+              </span>
+              <span class="taster-screenai-thq-text-elm36">Doctor Notes</span>
+              <span class="taster-screenai-thq-text-elm38">
+                See Transcription
+              </span>
+            </div>
+
+            <div class="taster-screenai-divider"></div>
+
+            <!-- Rows -->
+            <div class="taster-screenai-table-body">
+              <div class="taster-screenai-row" *ngFor="let patient of filteredPatients">
+                <div class="taster-screenai-cell cell-name">
+                  <span class="taster-screenai-thq-text-elm19">
+                    {{ patient.name }}
+                  </span>
+                </div>
+
+                <div class="taster-screenai-cell cell-date">
+                  <span class="taster-screenai-thq-text-elm26">
+                    {{ patient.visitDate }}
+                  </span>
+                </div>
+
+                <div class="taster-screenai-cell cell-complaints">
+                  <button type="button" class="taster-screenai-audio-btn" (click)="onPlayComplaints(patient)">
+                    <img src="/assets/external/playcircle1817-2hpf.svg" alt="Play"
+                      class="taster-screenai-thq-playcircle-elm10" />
+                    <img src="/assets/external/audio211815-ym0p-200h.png" alt="">
+                  </button>
+                </div>
+
+                <div class="taster-screenai-cell cell-notes">
+                  <button type="button" class="taster-screenai-audio-btn" (click)="onPlayDoctorNotes(patient)">
+                    <img src="/assets/external/playcircle1817-2hpf.svg" alt="Play"
+                      class="taster-screenai-thq-playcircle-elm17" />
+                    <img src="/assets/external/audio211815-ym0p-200h.png" alt="">
+                  </button>
+                </div>
+
+                <div class="taster-screenai-cell cell-actions" routerLink="/transcription">
+                  <button type="button" class="taster-screenai-eye-btn" (click)="onViewTranscription(patient)">
+                    <img src="/assets/external/eye1814-wlkj.svg" alt="Eye" class="taster-screenai-thq-eye-elm1" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer: range text + dummy pagination -->
+          <div class="taster-screenai-table-footer">
+            <span class="taster-screenai-thq-text-elm18">
+              {{ rangeLabel }}
+            </span>
+            <div class="taster-screenai-thq-indicator-elm">
+              <button class="taster-screenai-page-btn" type="button" aria-label="Previous page">
+                ‹
+              </button>
+              <div class="taster-screenai-divider-vertical"></div>
+              <button class="taster-screenai-page-btn" type="button" aria-label="Next page">
+                ›
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</div>
+<!-- ...your existing layout (sidebar + main content)... -->
+
+<app-recording-modal [visible]="showRecordingModal" (closed)="onRecordingModalClosed()"
+  (saveAndTranscript)="onRecordingSaved()"></app-recording-modal>

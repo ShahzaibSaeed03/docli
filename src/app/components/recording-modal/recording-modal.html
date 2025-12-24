@@ -1,0 +1,87 @@
+<div class="overlay" *ngIf="visible">
+  <div class="modal">
+    <!-- Header -->
+    <div class="modal-header">
+      <h2 class="modal-title">Add New Patient</h2>
+      <button
+        type="button"
+        class="close-btn"
+        aria-label="Close"
+        (click)="onClose()"
+      >
+        ✕
+      </button>
+    </div>
+
+    <!-- Recording title -->
+    <div class="recording-title">
+      Recording
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button
+        type="button"
+        class="tab"
+        [class.active]="activeTab === 'complaint'"
+        (click)="setTab('complaint')"
+      >
+        Patient Complaint
+      </button>
+      <button
+        type="button"
+        class="tab"
+        [class.active]="activeTab === 'notes'"
+        (click)="setTab('notes')"
+      >
+        Doctor Notes
+      </button>
+    </div>
+
+    <!-- Recording card -->
+    <div class="recording-card">
+      <div class="recording-inner">
+        <!-- Mic icon -->
+        <div class="mic-wrapper "[class.is-playing]="isPlaying">
+          <div class="mic-circle outer"></div>
+          <div class="mic-circle middle"></div>
+          <div class="mic-circle inner">
+            <span class="mic-icon">🎙️</span>
+          </div>
+        </div>
+
+        <!-- Waveform + timer -->
+        <div class="wave-wrapper">
+          <div class="timer-text">
+            {{ timerDisplay }}
+          </div>
+
+          <div class="wave" [class.is-playing]="isPlaying">
+            <span class="bar" *ngFor="let _ of [].constructor(16)"></span>
+          </div>
+
+          <button
+            type="button"
+            class="play-btn"
+            [class.is-playing]="isPlaying"
+            (click)="togglePlay()"
+          >
+            <span *ngIf="isPlaying">❚❚</span>
+            <span *ngIf="!isPlaying">▶</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer button -->
+    <div class="footer">
+      <button
+        type="button"
+        class="save-btn"
+        (click)="onSave()"
+      >
+        Save &amp; Transcript
+      </button>
+    </div>
+  </div>
+</div>

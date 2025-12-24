@@ -1,0 +1,413 @@
+:host {
+  display: block;
+  --primary: #00a7e2;
+  --bg-page: #f3f5f9;
+  --bg-card: #ffffff;
+  --text-main: #000000;
+  --text-muted: #555555;
+  --radius-lg: 28px;
+  --radius-card: 24px;
+}
+/* MAIN CONTENT */
+.taster-screenai-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Root container */
+.taster-screenai-container1 {
+  width: 100%;
+  display: flex;
+  min-height: 100vh;
+  align-items: stretch;
+  flex-direction: column;
+  
+}
+
+/* Outer wrapper */
+.taster-screenai-thq-listing-elm {
+  width: 100%;
+  height: auto;
+  display: flex;
+  padding: 20px;
+  box-sizing: border-box;
+  background-color: rgba(243, 245, 249, 1);
+}
+
+/* Layout: sidebar + main */
+.taster-screenai-layout {
+  display: flex;
+  gap: 30px;
+  width: 100%;
+  max-width: 1840px;
+  margin: 0 auto;
+}
+/* Increase gap on mobile */
+@media (max-width: 768px) {
+  .taster-screenai-layout {
+    gap: 15px;
+  }
+}
+
+/* SIDEBAR */
+.taster-screenai-sidebar {
+  width: 318px;
+  min-height: 100%;
+  display: flex;
+  padding: 30px 0;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: stretch;
+  border-radius: 20px;
+  background-color: #ffffff;
+}
+
+/* Top welcome bar */
+.taster-screenai-thq-frame427320064-elm {
+  display: flex;
+  padding: 15px 30px;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 20px;
+  background-color: #ffffff;
+}
+/* PAGE BACKGROUND */
+.pd-page {
+  min-height: 100vh;
+  background: var(--bg-page);
+  display: flex;
+  flex-direction: column;
+}
+
+/* HEADER */
+.pd-header {
+  background: #ffffff;
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  padding: 18px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pd-header-left {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+.pd-header-text {
+  font-size: 20px;
+  color: #222222;
+}
+
+.pd-header-brand {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Header right side */
+.pd-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Bell icon with badge */
+.pd-icon-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pd-bell-icon {
+  font-size: 20px;
+}
+
+.pd-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #ff3b5c;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Avatar circle */
+.pd-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #005bb5;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Chevron / dropdown */
+.pd-chevron-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+/* BLACK STRIP */
+.pd-strip {
+  width: 100%;
+  /* background: #000000; */
+  padding: 16px 5px;
+  box-sizing: border-box;
+  display: flex;
+  justify-content: flex-start;
+}
+
+/* Back button */
+.pd-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 14px;
+  border-radius: 8px;
+  padding: 8px 18px;
+  cursor: pointer;
+}
+
+.pd-back-arrow {
+  font-size: 18px;
+}
+
+/* MAIN AREA */
+.pd-main {
+  /* padding: 24px 40px 40px; */
+  box-sizing: border-box;
+}
+
+/* CARD */
+.pd-card {
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  padding: 40px 56px;
+  box-sizing: border-box;
+  box-shadow: 0 12px 40px rgba(15, 23, 42, 0.1);
+}
+
+/* Card header */
+.pd-card-header {
+  margin-bottom: 28px;
+}
+
+.pd-patient-name {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+.pd-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-main);
+  font-family: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}
+
+.pd-value {
+  font-weight: 700;
+}
+
+/* Sections */
+.pd-section {
+  margin-bottom: 18px;
+}
+
+.pd-section-title {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}
+
+.pd-section-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-muted);
+  max-width: 100%;
+  font-family: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}
+
+/* Next visit */
+.pd-next-visit {
+  margin-top: 28px;
+}
+
+.pd-next-date {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-main);
+  font-family: 'Nunito Sans', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', sans-serif;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .pd-main {
+    padding: 0px;
+  }
+
+  .pd-card {
+    padding: 30px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pd-header,
+  .pd-strip {
+    padding: 14px 16px;
+  }
+
+  .pd-main {
+    padding: 5px;
+  }
+
+  .pd-card {
+    padding: 24px 18px;
+  }
+
+  .pd-header-text {
+    font-size: 18px;
+  }
+
+  .pd-patient-name {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pd-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .pd-header-right {
+    align-self: flex-end;
+  }
+
+  .pd-card {
+    padding: 20px 14px;
+  }
+}
+.taster-screenai-thq-frame427320064-elm {
+  display: flex;
+  padding: 15px 30px;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 20px;
+  background-color: #ffffff;
+}
+
+.taster-screenai-thq-text-elm13 {
+  color: rgba(123, 123, 123, 1);
+  font-size: 20px;
+  font-family: 'Avenir LT Std', Arial, sans-serif;
+  font-weight: 500;
+}
+
+.taster-screenai-thq-text-elm14 {
+  font-weight: 500;
+}
+
+/* Avatar area */
+.taster-screenai-thq-group171-elm {
+  width: 160px;
+  height: 50px;
+  position: relative;
+}
+
+.taster-screenai-thq-vector1-elm {
+  position: absolute;
+  top: 21px;
+  right: 0;
+  width: 8px;
+  height: 17px;
+}
+
+.taster-screenai-thq-ellipse1-elm {
+  position: absolute;
+  top: 0;
+  left: 75px;
+  width: 50px;
+  height: 50px;
+}
+
+.taster-screenai-thq-icon-elm2 {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  width: 38px;
+  height: 41px;
+}
+
+.taster-screenai-thq-icon-elm3 {
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 30px;
+  height: 32px;
+}
+
+.taster-screenai-thq-combined-shape-elm {
+  width: 30px;
+  height: 23px;
+}
+
+.taster-screenai-thq-rectangle23-elm {
+  position: absolute;
+  top: 24px;
+  left: 11px;
+  width: 8px;
+  height: 8px;
+  opacity: 0.3;
+  border-radius: 2.25px;
+}
+
+.taster-screenai-thq-oval-elm1 {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 20px;
+  height: 20px;
+}
