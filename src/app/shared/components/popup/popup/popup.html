@@ -1,0 +1,62 @@
+<div
+  *ngIf="popup?.show"
+  class="fixed inset-0 z-50 flex items-center justify-center
+         bg-black/60 backdrop-blur-sm"
+>
+  <!-- Modal Card -->
+  <div
+    class="bg-white w-[90%] max-w-md rounded-2xl shadow-2xl
+           p-6 sm:p-8 transform transition-all
+           animate-scale-in"
+  >
+
+    <!-- Icon -->
+    <div class="flex justify-center mb-4">
+      <div
+        class="h-14 w-14 flex items-center justify-center rounded-full"
+        [ngClass]="{
+          'bg-red-100 text-red-600': popup.type === 'error',
+          'bg-yellow-100 text-yellow-600': popup.type === 'confirm'
+        }"
+      >
+        <span class="text-2xl font-bold">
+          {{ popup.type === 'confirm' ? '!' : '×' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Title -->
+    <h2 class="text-lg font-semibold text-gray-900 text-center mb-2">
+      {{ popup.title || (popup.type === 'confirm' ? 'Confirmation' : 'Error') }}
+    </h2>
+
+    <!-- Message -->
+    <p class="text-sm text-gray-600 text-center leading-relaxed mb-6">
+      {{ popup.message }}
+    </p>
+
+    <!-- Actions -->
+    <div class="flex justify-center gap-3">
+      <!-- Cancel -->
+      <button
+        *ngIf="popup.type === 'confirm'"
+        class="px-5 py-2 rounded-lg border border-gray-300
+               text-gray-700 font-medium
+               hover:bg-gray-100 transition"
+        (click)="cancel()"
+      >
+        {{ popup.cancelText || 'Cancel' }}
+      </button>
+
+      <!-- OK -->
+      <button
+        class="px-6 py-2 rounded-lg bg-secondary text-white
+               font-medium hover:opacity-90 transition"
+        (click)="confirm()"
+      >
+        {{ popup.confirmText || 'OK' }}
+      </button>
+    </div>
+
+  </div>
+</div>

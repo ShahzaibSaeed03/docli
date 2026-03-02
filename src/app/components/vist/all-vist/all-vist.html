@@ -1,0 +1,144 @@
+<!-- PAGE CONTENT -->
+<main>
+  <div class="p-2 bg-[#F6F7F9] max-h-screen">
+
+    <!-- HEADER -->
+    <!-- HEADER -->
+    <div class="flex items-center justify-between mb-6">
+      <h1 class="text-2xl font-bold text-[#202224]">
+        All Visits
+      </h1>
+
+      <button (click)="onAddNewVisit()"
+        class="flex items-center gap-2 px-6 py-2 rounded-lg bg-[#0EA5E9] text-white text-sm font-medium hover:opacity-90">
+        + Add Visit
+      </button>
+    </div>
+
+
+    <!-- CARD -->
+    <div class="bg-white rounded-xl border border-gray-200">
+
+      <!-- SEARCH -->
+      <div class="p-4 border-b border-gray-200">
+        <div class="flex items-center gap-2 px-4 h-11 rounded-full bg-[#F5F7FA] border border-gray-200">
+          <img src="images/search.png" class="h-4 w-4 opacity-60" />
+          <input type="text" placeholder="Search Visit"
+            class="bg-transparent outline-none w-full text-sm text-gray-700 placeholder:text-gray-400" />
+        </div>
+      </div>
+
+      <!-- TABLE -->
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead class="text-[#202224] border-b border-gray-200">
+            <tr>
+              <th class="px-6 py-4 text-left font-medium">Patient Name</th>
+              <th class="px-6 py-4 text-left font-medium">Visit Date</th>
+              <th class="px-6 py-4 text-left font-medium">Patient DOB</th>
+              <th class="px-6 py-4 text-left font-medium">Patient Complaints</th>
+              <th class="px-6 py-4 text-left font-medium">Doctor Notes</th>
+              <th class="px-6 py-4 text-center font-medium">Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let v of visits" class="border-b border-gray-200 last:border-b-0 hover:bg-gray-50">
+
+              <!-- NAME -->
+              <td class="px-6 py-4 font-medium text-[#202224]">
+                {{ v.patientName }}
+              </td>
+
+              <!-- VISIT DATE -->
+              <td class="px-6 py-4 font-medium">
+                {{ v.visitDatetime | date:'medium' }}
+              </td>
+
+              <!-- DOB -->
+              <td class="px-6 py-4">
+                {{ v.patientDob }}
+              </td>
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3 cursor-pointer" (click)="handleAudioClick(v,'complaint')">
+                  <img src="images/play.png" class="h-6 w-6" />
+                  <img src="images/wave.png" class="h-5" />
+                </div>
+              </td>
+
+              <!-- DOCTOR NOTES AUDIO -->
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3 cursor-pointer" (click)="handleAudioClick(v, 'notes')">
+                  <img src="images/play.png" class="h-6 w-6" />
+                  <img src="images/wave.png" class="h-5 opacity-70" />
+                </div>
+              </td>
+
+
+
+              <!-- VIEW -->
+
+              <!-- VIEW -->
+              <td class="px-6 py-4 text-center">
+                <button (click)="onEditVisit(v)" class="flex items-center justify-center mx-auto hover:opacity-70">
+                  <img src="images/edit.png" class="h-5 w-5" />
+
+                </button>
+                <button (click)="handleVisitAction(v)"
+                  class="flex items-center justify-center mx-auto hover:opacity-70">
+                  <img src="images/view.png" class="h-5 w-5" />
+                </button>
+
+              </td>
+
+
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="flex items-center justify-between px-6 py-4 text-md text-gray-500">
+      <span>Showing {{ visits.length }} records</span>
+
+      <div class="flex items-center gap-2">
+        <button class="h-7 w-7 rounded border flex items-center justify-center">
+          ‹
+        </button>
+        <button class="h-7 w-7 rounded border flex items-center justify-center">
+          ›
+        </button>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<app-add-vist-popup *ngIf="showAddVisitPopup" (closed)="showAddVisitPopup = false" (recordSelected)="openRecordPopup()"
+  (manualSelected)="openManualVisit()">
+</app-add-vist-popup>
+
+<app-record-visit-audio *ngIf="showRecordPopup" (closed)="showRecordPopup = false"
+  (transcriptionCompleted)="handleTranscription($event)">
+</app-record-visit-audio>
+
+<app-manual-visit-popup *ngIf="showManualModal" [visit]="selectedVisit" [isEditMode]="isEditMode"
+  (closed)="showManualModal = false" (submitted)="onVistAdded($event)">
+</app-manual-visit-popup>
+<app-recording-modal *ngIf="showRecordingModal" [visible]="showRecordingModal" (closed)="showRecordingModal = false"
+  (saveAndTranscript)="handleRecordingSave($event)">
+</app-recording-modal>
+
+<app-repot-model-vist *ngIf="showReportModal" [visible]="showReportModal" [visit]="currentVisit"
+  (closed)="showRecordingModal = false" (record)="openRecordingModal(currentVisit, $event)"
+  (generate)="generateReport()"></app-repot-model-vist>
+
+<app-speaker-model-popup
+  *ngIf="showSpeaker"
+  [visible]="showSpeaker"
+  [visit]="currentVisit"
+  [type]="recordingType"
+  (closed)="showSpeaker=false">
+</app-speaker-model-popup>

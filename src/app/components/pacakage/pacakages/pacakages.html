@@ -1,0 +1,68 @@
+<section class="min-h-full p-2">
+
+  <!-- HEADER -->
+  <div class="flex items-center justify-between mb-4">
+    <h1 class="text-xl font-semibold text-gray-900">Packages</h1>
+
+    <button
+      class="flex items-center gap-2 px-4 py-2 bg-sky-500 text-white text-sm font-medium rounded-md hover:bg-sky-600" (click)="openAdd()">
+      <i class="fa-solid fa-plus text-sm"></i>
+      Add New
+    </button>
+  </div>
+
+  <!-- CARD -->
+  <div class="bg-white rounded-xl border border-gray-200">
+
+    <!-- SEARCH -->
+    <div class="p-4">
+      <div class="relative bg-[#F5F7FA] rounded-full max-w-full">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        <input type="text" placeholder="Search Patient"
+          class="w-full pl-11 pr-4 py-2.5 rounded-full border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="border-t border-b border-gray-300">
+          <tr class="font-bold">
+            <th class="px-6 py-3 ">Package ID</th>
+            <th class="px-6 py-3 ">Package Name</th>
+            <th class="px-6 py-3 ">Description</th>
+            <th class="px-6 py-3 ">Monthly Price</th>
+            <th class="px-6 py-3 ">Yearly Price</th>
+            <th class="px-6 py-3 ">Currency</th>
+            <th class="px-6 py-3  text-center">Action</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-300 text-center">
+          <tr *ngFor="let pkg of packages" class="font-semibold">
+            <td class="px-6 py-4 text-gray-700">{{ pkg.id }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ pkg.name }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ pkg.description }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ pkg.monthly }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ pkg.yearly }}</td>
+            <td class="px-6 py-4 text-gray-700">{{ pkg.currency }}</td>
+
+            <td class="px-6 py-4">
+              <div class="flex items-center justify-center gap-3">
+                <button class="text-green-500 hover:scale-110 transition" (click)="openEdit(pkg)">
+                  <i class="fa-regular fa-pen-to-square text-lg"></i>
+                </button>
+                <button class="text-sky-500 hover:scale-110 transition" (click)="openView(pkg)">
+                  <i class="fa-regular fa-eye text-lg"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+<app-package-modal [open]="showModal" mode="edit" [data]="selectedPackage" (close)="showModal = false"
+  (submit)="showModal = false"></app-package-modal>

@@ -1,0 +1,396 @@
+:host {
+  --primary: #00a7e2;
+  --bg-light: #f5fbff;
+  --text-main: #000000;
+  --shadow-popup: 0 20px 60px rgba(0, 0, 0, 0.25);
+  --radius-popup: 28px;
+  --radius-card: 20px;
+  --transition-fast: 0.2s ease;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+/* Modal box */
+.modal {
+  width: 580px;
+  max-width: calc(100% - 32px);
+  background: #ffffff;
+  border-radius: var(--radius-popup);
+  box-shadow: var(--shadow-popup);
+  padding: 24px 28px 28px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+/* Header */
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+.close-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #000000;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  padding: 0;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+
+.close-btn:hover {
+  background: #f3f4f6;
+  transform: scale(1.05);
+}
+
+/* Recording title */
+.recording-title {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+}
+
+/* Tabs */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  min-width: 160px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  background: #e6e6e6;
+  color: #555555;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.tab.active {
+  background: var(--primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.tab:hover:not(.active) {
+  background: #d4d4d4;
+}
+
+/* Recording card wrapper */
+.recording-card {
+  background: #ffffff;
+  border-radius: var(--radius-card);
+  padding: 2px;
+  margin-bottom: 24px;
+  box-sizing: border-box;
+}
+
+/* Recording inner content */
+.recording-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg-light);
+  border: 1px solid #dde4ef;
+  border-radius: 16px;
+  padding: 16px 20px;
+  gap: 20px;
+}
+
+/* Mic section (left) */
+.mic-wrapper {
+  flex: 0 0 84px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.mic-circle {
+  border-radius: 50%;
+  position: absolute;
+}
+
+.mic-circle.outer {
+  width: 84px;
+  height: 84px;
+  background: rgba(0, 167, 226, 0.12);
+}
+
+.mic-circle.middle {
+  width: 64px;
+  height: 64px;
+  background: rgba(0, 167, 226, 0.2);
+}
+
+.mic-circle.inner {
+  width: 46px;
+  height: 46px;
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.mic-icon {
+  font-size: 20px;
+  color: #ffffff;
+}
+
+/* Wave + timer section (right) */
+.wave-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.timer-text {
+  font-size: 14px;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* Waveform bars */
+.wave {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2px;
+  height: 36px;
+}
+
+.wave .bar {
+  width: 3px;
+  border-radius: 999px;
+  background: rgba(0, 167, 226, 0.5);
+  height: 10px;
+}
+
+/* Animate bars while playing */
+.wave.is-playing .bar {
+  animation: wave 1.1s infinite ease-in-out;
+}
+
+.wave.is-playing .bar:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.wave.is-playing .bar:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.wave.is-playing .bar:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.wave.is-playing .bar:nth-child(5) {
+  animation-delay: 0.2s;
+}
+.wave.is-playing .bar:nth-child(6) {
+  animation-delay: 0.25s;
+}
+.wave.is-playing .bar:nth-child(7) {
+  animation-delay: 0.3s;
+}
+.wave.is-playing .bar:nth-child(8) {
+  animation-delay: 0.35s;
+}
+.wave.is-playing .bar:nth-child(9) {
+  animation-delay: 0.4s;
+}
+.wave.is-playing .bar:nth-child(10) {
+  animation-delay: 0.45s;
+}
+.wave.is-playing .bar:nth-child(11) {
+  animation-delay: 0.5s;
+}
+.wave.is-playing .bar:nth-child(12) {
+  animation-delay: 0.55s;
+}
+.wave.is-playing .bar:nth-child(13) {
+  animation-delay: 0.6s;
+}
+.wave.is-playing .bar:nth-child(14) {
+  animation-delay: 0.65s;
+}
+.wave.is-playing .bar:nth-child(15) {
+  animation-delay: 0.7s;
+}
+.wave.is-playing .bar:nth-child(16) {
+  animation-delay: 0.75s;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    height: 10px;
+    background: rgba(0, 167, 226, 0.5);
+  }
+  50% {
+    height: 34px;
+    background: rgba(0, 167, 226, 1);
+  }
+}
+
+/* Play / Pause button */
+.play-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 0;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.play-btn.is-playing {
+  animation: pulse 1.4s infinite;
+}
+
+.play-btn:hover {
+  background: var(--primary);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 167, 226, 0.35);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 167, 226, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(0, 167, 226, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 167, 226, 0);
+  }
+}
+
+/* Footer */
+.footer {
+  display: flex;
+  justify-content: center;
+}
+/* Animate bars while playing */
+.wave.is-playing .bar {
+  /* was 1.1s – make it a bit slower */
+  animation: wave 1.6s infinite ease-in-out;
+}
+
+.save-btn {
+  min-width: 220px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: #000000;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    sans-serif;
+  box-shadow: 0 10px 22px rgba(42, 178, 86, 0.35);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.save-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(42, 178, 86, 0.45);
+}
+
+/* Responsive tweaks */
+@media (max-width: 480px) {
+  .modal {
+    padding: 20px 18px 22px;
+    border-radius: 20px;
+  }
+
+  .recording-inner {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .mic-wrapper {
+    flex: initial;
+  }
+}
+/* Mic pulsing animation when playing */
+.mic-wrapper.is-playing .mic-circle.outer {
+  animation: micPulseOuter 1.6s ease-in-out infinite;
+}
+
+.mic-wrapper.is-playing .mic-circle.middle {
+  animation: micPulseMiddle 1.6s ease-in-out infinite;
+}
+
+@keyframes micPulseOuter {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.4;
+  }
+}
+
+@keyframes micPulseMiddle {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.5;
+  }
+}

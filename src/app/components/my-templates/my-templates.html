@@ -1,0 +1,118 @@
+<section class=" min-h-full p-2">
+
+  <!-- HEADER -->
+  <div class="flex items-start justify-between mb-4 p-2">
+    <div>
+      <h1 class="text-xl font-bold text-gray-900">My Templates</h1>
+      <p class="text-sm text-gray-600 mt-1">
+        <span class="font-bold">My Template:</span>
+        <span class="text-sky-500 ml-1">Neurology</span>
+        <span class="text-gray-500">(System Template)</span>
+      </p>
+    </div>
+
+    <div class="flex gap-3 sm:flex-row flex-col">
+      <button
+        class="px-5 py-2 rounded-md bg-sky-500 text-white text-sm font-medium hover:bg-sky-600"
+      >
+        Select
+      </button>
+      <button
+        class="px-5 py-2 rounded-md bg-sky-500 text-white text-sm font-medium hover:bg-sky-600"
+      >
+        Customize
+      </button>
+    </div>
+  </div>
+
+  <!-- CARD -->
+  <div class="bg-white rounded-xl border border-gray-200">
+
+    <!-- SEARCH -->
+    <div class="p-4">
+      <div class="relative bg-[#F5F7FA] rounded-full">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        <input
+          type="text"
+          placeholder="Search Patient"
+          class="w-full pl-11 pr-4 py-2.5 rounded-full border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400"
+        />
+      </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead class="border-t border-b text-gray-600 border-gray-300 text-left">
+          <tr>
+            <th class="px-6 py-3 font-bold">Template Name</th>
+            <th class="px-6 py-3 font-bold">Template Description</th>
+            <th class="px-6 py-3 font-bold">Template Type</th>
+            <th class="px-6 py-3 font-bold text-center">Action</th>
+          </tr>
+        </thead>
+
+        <tbody class="divide-y divide-gray-300">
+          <tr
+            *ngFor="let template of templates"
+            (click)="select(template)"
+            [class.bg-green-50]="template.selected"
+            class="cursor-pointer"
+          >
+            <td class="px-6 py-4 text-gray-700">
+              {{ template.name }}
+            </td>
+
+            <td class="px-6 py-4 text-gray-700">
+              Description will be place here
+            </td>
+
+            <td class="px-6 py-4 text-gray-700">
+              {{ template.type }}
+            </td>
+
+            <td class="px-6 py-4">
+              <div class="flex items-center justify-center gap-3">
+                <button class="text-sky-500 hover:scale-110 transition" (click)="openView(template)">
+                  <i class="fa-regular fa-eye text-lg"></i>
+                </button>
+                <button class="text-green-500 hover:scale-110 transition" (click)="openEdit(template)">
+                  <i class="fa-regular fa-pen-to-square text-lg"></i>
+                </button>
+                <button class="text-orange-500 hover:scale-110 transition">
+                  <i class="fa-regular fa-file text-lg"></i>
+                </button>
+                <button class="text-red-500 hover:scale-110 transition">
+                  <i class="fa-regular fa-trash-can text-lg"></i>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="flex items-center justify-between px-6 py-4 text-sm text-gray-500">
+      <div>Showing 1-12 of 1,253</div>
+
+      <div class="flex items-center gap-2">
+        <button class="h-8 w-8 flex items-center justify-center rounded border hover:bg-gray-100">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button class="h-8 w-8 flex items-center justify-center rounded border hover:bg-gray-100">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+<!-- MODAL -->
+<app-my-templates-model
+  [open]="showModal"
+  [mode]="modalMode"
+  [data]="selectedTemplate"
+  (close)="showModal = false"
+  (submit)="showModal = false"
+></app-my-templates-model>

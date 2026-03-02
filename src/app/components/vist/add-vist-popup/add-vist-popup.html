@@ -1,0 +1,66 @@
+<div
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+>
+  <div
+    class="w-xl bg-white rounded-2xl shadow-xl px-6 pt-7 pb-5 text-center animate-scaleIn"
+  >
+    <!-- Title -->
+    <h2 class="text-xl font-semibold text-sky-500">
+      Add New Visit
+    </h2>
+
+    <p class="text-sm text-gray-500 mt-2 mb-6">
+      Choose how you want to add the visit
+    </p>
+
+    <!-- Record Audio -->
+    <div
+      (click)="onRecord()"
+      class="border-2 border-sky-500 rounded-xl p-5 mb-4 flex items-center gap-4 cursor-pointer hover:bg-sky-50 transition"
+    >
+      <div
+        class="w-12 h-12 flex items-center justify-center rounded-full "
+      >
+        <img src="images/mic.png" class="w-5 h-5" alt="Mic" />
+      </div>
+
+      <div class="text-left">
+        <h3 class="text-sky-500 font-semibold text-base">
+          Record Audio
+        </h3>
+        <p class="text-sm text-gray-500">
+          Record audio and let AI extract visit details
+        </p>
+      </div>
+    </div>
+
+    <!-- Add Manually -->
+    <div
+      (click)="onManual()"
+      class="border-2 border-sky-500 rounded-xl p-5 flex items-center gap-4 cursor-pointer hover:bg-sky-50 transition"
+    >
+      <div
+        class="w-12 h-12 flex items-center justify-center rounded-full "
+      >
+        <img src="images/edit.png" class="w-5 h-5" alt="Edit" />
+      </div>
+
+      <div class="text-left">
+        <h3 class="text-sky-500 font-semibold text-base">
+          Add Manually
+        </h3>
+        <p class="text-sm text-gray-500">
+          Fill in the visit details manually
+        </p>
+      </div>
+    </div>
+
+    <!-- Cancel -->
+    <button
+      (click)="onClose()"
+      class="mt-5 text-sm text-gray-500 hover:underline"
+    >
+      Cancel
+    </button>
+  </div>
+</div>

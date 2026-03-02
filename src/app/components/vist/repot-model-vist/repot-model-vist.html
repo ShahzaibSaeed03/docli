@@ -1,0 +1,57 @@
+<div *ngIf="visible" class="overlay">
+
+  <div class="modal">
+
+    <!-- HEADER -->
+    <div class="header">
+      <button class="back" (click)="close()">←</button>
+      <h2>Transcription</h2>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+
+      <!-- Complaint -->
+      <div class="card"
+           [class.ready]="hasComplaint"
+           (click)="startRecording('complaint')">
+
+        <div class="icon">🎤</div>
+        <div class="title">Patient Complaint</div>
+        <div class="status">
+          {{ hasComplaint ? 'Recorded' : 'Not Recorded' }}
+        </div>
+
+      </div>
+
+      <!-- Doctor Notes -->
+      <div class="card"
+           [class.ready]="hasNotes"
+           (click)="startRecording('notes')">
+
+        <div class="icon">🎤</div>
+        <div class="title">Doctor Notes (Optional)</div>
+        <div class="status">
+          {{ hasNotes ? 'Recorded' : 'Not Recorded' }}
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- INFO BOX -->
+    <div class="info-box">
+      Please record the patient complaint to generate the transcript.
+      Doctor notes are optional but recommended.
+    </div>
+
+    <!-- GENERATE BUTTON -->
+<button class="generate-btn"
+        [disabled]="!hasComplaint"
+        (click)="generateTranscript()">
+  Generate Transcription
+</button>
+
+
+  </div>
+</div>

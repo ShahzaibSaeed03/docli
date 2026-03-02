@@ -1,0 +1,26 @@
+<!-- MOBILE OVERLAY -->
+<div
+  *ngIf="sidebarOpen"
+  class="fixed inset-0 bg-black/50 z-40 lg:hidden"
+  (click)="closeSidebar()"
+></div>
+
+<!-- SIDEBAR -->
+<div
+  class="fixed inset-y-0 left-0 z-50
+         transform transition-transform duration-300
+         lg:translate-x-0"
+  [class.-translate-x-full]="!sidebarOpen"
+>
+  <app-sidebar (closeSidebar)="closeSidebar()"></app-sidebar>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="lg:ml-80">
+  <div class="lg:pt-10 lg:pr-20 lg:pl-20">
+    <app-header (menuClick)="toggleSidebar()"></app-header>
+  </div>
+  <div class="lg:pt-10 lg:pr-20 lg:pl-20">
+ <router-outlet ></router-outlet>
+ </div>
+</div>

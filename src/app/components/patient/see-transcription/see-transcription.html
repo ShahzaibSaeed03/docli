@@ -1,0 +1,35 @@
+<main class="p-2 min-h-screen">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between mb-4">
+        <h1 class="text-xl font-semibold text-gray-900">Transcription</h1>
+
+        <button (click)="goBack()" class="px-4 py-2 bg-sky-500 text-white text-sm rounded-lg">
+            ← Back
+        </button>
+    </div>
+
+    <!-- CARD -->
+    <div class="bg-white rounded-xl shadow-sm p-6 space-y-6">
+
+        <!-- PATIENT -->
+        <div>
+            <h2 class="font-semibold text-gray-900">
+                {{ visit?.patientName }}
+            </h2>
+
+            <p class="text-sm text-gray-500">
+                Visit Date: {{ visit?.visitDatetime | date:'mediumDate' }}
+            </p>
+        </div>
+
+        <!-- REPORT -->
+        <div>
+            <h3 class="font-semibold text-gray-900 mb-2">Report</h3>
+            <div class="prose max-w-none whitespace-pre-line" [innerHTML]="htmlReport">
+            </div>
+        </div>
+
+    </div>
+
+</main>

@@ -1,0 +1,112 @@
+<div class="h-screen flex bg-[#F8F9FB] overflow-hidden">
+
+  <!-- LEFT : FORM -->
+  <form
+    [formGroup]="form"
+    (ngSubmit)="signIn()"
+    class="w-full lg:w-1/2 flex items-center justify-center px-2 sm:px-6"
+  >
+   <div class="min-h-screen w-full flex items-center justify-center bg-[#F8F9FB] px-1 sm:px-2">
+
+  <!-- CARD -->
+  <div
+    class="bg-white rounded-3xl shadow-xl
+           w-full max-w-xl
+           max-h-[90vh]
+           px-8 sm:px-10
+           pt-10 sm:pt-12
+           pb-12
+           overflow-y-auto"
+  >
+ <div class="flex justify-between items-center mb-10">
+        <img src="images/docli-logo.png" alt="Docli" class="h-12">
+        <p class="text-sm text-gray-500">
+          Have No Account? <br>
+          <a routerLink="/signup" class="font-medium ml-1 primary-color cursor-pointer">
+            Sign up
+          </a>
+        </p>
+      </div>
+
+
+
+    <!-- Title -->
+    <h1 class="text-3xl sm:text-4xl font-bold text-black mb-4">
+      Sign in
+    </h1>
+
+
+    <!-- Email -->
+    <label class="block text-base font-medium text-black mb-1">
+     Enter your Email or Mobile Number
+    </label>
+    <input
+      type="text"
+      formControlName="emailOrMobile"
+      placeholder="Email or Mobile Number"
+      class="w-full h-14 rounded-xl px-4 mb-8
+             border border-blue-500
+             focus:outline-none focus:ring-2 focus:ring-blue-400"
+    />
+
+    <!-- Password -->
+    <label class="block text-base font-medium text-black mb-1">
+      Password
+    </label>
+
+    <div class="relative bg-[#F5F7FA] rounded-full mb-4">
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        formControlName="password"
+        placeholder="Password"
+        class="w-full h-14 rounded-xl px-4 pr-12
+               border border-gray-300
+               focus:outline-none focus:ring-2 focus:ring-blue-400"
+      />
+
+      <!-- Eye -->
+      <button
+        type="button"
+        (click)="togglePassword()"
+        class="absolute right-4 top-1/2 -translate-y-1/2"
+      >
+        <img src="images/eyes.png" class="h-3" alt="toggle password">
+      </button>
+    </div>
+
+    <!-- Forgot -->
+    <div class="text-right mb-12">
+      <a
+        href="#"
+        class="text-blue-500 text-sm hover:underline"
+      >
+        Forgot Password?
+      </a>
+    </div>
+
+    <!-- Button -->
+    <button
+      type="submit"
+      class="w-full h-14 rounded-xl
+             bg-sky-500 text-white
+             text-xl font-semibold
+             hover:opacity-90 transition"
+    >
+      Sign in
+    </button>
+
+  </div>
+</div>
+
+  </form>
+
+  <!-- RIGHT : IMAGE -->
+  <div class="hidden lg:flex w-1/2 items-center justify-center overflow-hidden">
+    <img
+      src="images/login-image.png"
+      alt="Doctors"
+      class="h-full w-full object-cover"
+    />
+  </div>
+
+</div>

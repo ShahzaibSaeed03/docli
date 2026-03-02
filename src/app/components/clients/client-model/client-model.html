@@ -1,0 +1,114 @@
+<div
+  *ngIf="open"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+>
+  <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl p-6 relative">
+
+    <!-- CLOSE -->
+    <button
+      (click)="close.emit()"
+      class="absolute top-4 right-4 h-8 w-8 rounded-full border flex items-center justify-center hover:bg-gray-100"
+    >
+      ✕
+    </button>
+
+    <!-- TITLE -->
+    <h2 class="text-xl font-semibold mb-6">
+      {{
+        mode === 'add'
+          ? 'Add New Client'
+          : mode === 'edit'
+          ? 'Edit Client'
+          : 'View Client'
+      }}
+    </h2>
+
+    <!-- FORM -->
+    <div class="grid grid-cols-2 gap-4">
+
+      <div>
+        <label class="text-sm font-medium">Company Name</label>
+        <input
+          [(ngModel)]="data.company"
+          [readonly]="isReadonly"
+          [class.bg-gray-100]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm"
+        />
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">User ID</label>
+        <input
+          [(ngModel)]="data.userId"
+          [readonly]="isReadonly"
+          [class.bg-gray-100]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm"
+        />
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">Name</label>
+        <input
+          [(ngModel)]="data.name"
+          [readonly]="isReadonly"
+          [class.bg-gray-100]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm"
+        />
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">Phone</label>
+        <input
+          [(ngModel)]="data.phone"
+          [readonly]="isReadonly"
+          [class.bg-gray-100]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm"
+        />
+      </div>
+
+      <div class="col-span-2">
+        <label class="text-sm font-medium">Email</label>
+        <input
+          type="email"
+          [(ngModel)]="data.email"
+          [readonly]="isReadonly"
+          [class.bg-gray-100]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm"
+        />
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">Status</label>
+        <select
+          [(ngModel)]="data.status"
+          [disabled]="isReadonly"
+          [class.bg-gray-100]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm"
+        >
+          <option>Active</option>
+          <option>In-Active</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="flex justify-center gap-6 mt-6">
+      <button
+        *ngIf="mode !== 'view'"
+        (click)="onSubmit()"
+        class="px-10 py-2 rounded-lg bg-sky-500 text-white font-medium hover:bg-sky-600"
+      >
+        {{ mode === 'add' ? 'Add' : 'Update' }}
+      </button>
+
+      <button
+        (click)="close.emit()"
+        class="px-10 py-2 rounded-lg bg-red-500 text-white font-medium hover:bg-red-600"
+      >
+        {{ mode === 'view' ? 'Close' : 'Cancel' }}
+      </button>
+    </div>
+
+  </div>
+</div>

@@ -1,1 +1,29 @@
 /* You can add global styles to this file, and also import other style files */
+@import "tailwindcss";
+
+.primary-color{
+    color: #1AB2F7;
+}
+.primary-bg{
+    background-color: #1763F6;  
+}
+button.primary-bg:hover {
+    background-color: #0F4BCC; 
+}
+.bg-secondary{
+    background-color: #1AB2F7;
+}
+
+.border-secondary{
+    border-color: #3daee2;
+}
+button{
+    cursor: pointer;
+}
+body{
+    background-color: #F5F7FA;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #d1d5db; /* gray-300 */
+}

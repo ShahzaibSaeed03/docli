@@ -1,0 +1,100 @@
+<section class="min-h-full">
+
+    <!-- HEADER -->
+    <div class="flex items-center justify-between mb-4 p-2">
+        <h1 class="text-xl font-semibold">Templates</h1>
+
+        <button (click)="openAdd()"
+            class="flex items-center gap-2 px-4 py-2 bg-sky-500 text-white text-sm font-medium rounded-md hover:bg-sky-600">
+            <i class="fa-solid fa-plus text-sm"></i>
+            Add New Template
+        </button>
+    </div>
+
+    <!-- CARD -->
+    <div class="bg-white rounded-xl border border-gray-300">
+
+        <!-- SEARCH (UI only for now) -->
+        <div class="p-4">
+            <div class="relative bg-[#F5F7FA] rounded-full">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input placeholder="Search Template"
+                    class="w-full pl-11 pr-4 py-2.5 rounded-full border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-sky-400" />
+            </div>
+        </div>
+
+        <!-- LOADING STATE -->
+        <div *ngIf="loading" class="text-center py-10 text-gray-500">
+            Loading templates...
+        </div>
+
+        <!-- TABLE -->
+        <div *ngIf="!loading && templates.length > 0" class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead class="border-t border-b border-gray-300 text-gray-700 font-bold">
+                    <tr>
+                        <th class="px-6 py-3 text-left">Template Name</th>
+                        <th class="px-6 py-3 text-left">Description</th>
+                        <th class="px-6 py-3 text-left">Type</th>
+                        <th class="px-6 py-3 text-center">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-gray-300">
+                    <tr *ngFor="let tpl of templates">
+
+                        <!-- NAME -->
+                        <td class="px-6 py-4 font-semibold">
+                            {{ tpl.name }}
+                        </td>
+
+                        <!-- DESCRIPTION -->
+                        <td class="px-6 py-4 text-gray-600">
+                            {{ tpl.description }}
+                        </td>
+
+                        <!-- TYPE -->
+                        <td class="px-6 py-4 capitalize">
+                            {{ tpl.type }}
+                        </td>
+
+                        <!-- ACTION -->
+                        <td class="px-6 py-4">
+                            <div class="flex justify-center gap-3">
+
+                                <!-- VIEW -->
+                                <button (click)="openView(tpl)" class="text-sky-500 hover:text-sky-700">
+                                    <i class="fa-regular fa-eye"></i>
+                                </button>
+
+                                <!-- EDIT -->
+                                <button (click)="openEdit(tpl)" class="text-green-500 hover:text-green-700">
+                                    <i class="fa-regular fa-pen-to-square"></i>
+                                </button>
+                                <button class="text-orange-500">
+                                    <i class="fa-regular fa-file"></i>
+                                </button>
+                                <button class="text-red-500">
+                                    <i class="fa-regular fa-trash-can"></i>
+                                </button>
+                            </div>
+                        </td>
+
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- EMPTY STATE -->
+        <div *ngIf="!loading && templates.length === 0" class="text-center py-12 text-gray-500">
+            No templates found.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- MODAL -->
+<app-temp-list-modal [open]="showModal" [mode]="modalMode" [data]="selectedTemplate" (close)="showModal=false"
+    (submit)="handleSubmit($event)">
+</app-temp-list-modal>

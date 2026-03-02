@@ -1,0 +1,128 @@
+<aside
+  class="
+    w-[320px] bg-white flex flex-col shadow-lg
+    h-full
+    lg:h-[calc(100vh-80px)]
+    lg:my-10
+    lg:mx-10
+    lg:rounded-2xl
+  "
+>
+  <!-- LOGO -->
+  <div class="flex justify-center py-6 ">
+    <img src="images/docli-logo.png" class="h-10" />
+  </div>
+
+  <!-- MENU -->
+  <nav class="flex-1 py-4 space-y-1">
+
+    <!-- ITEM -->
+
+        <a
+      routerLink="/dashboard/vist-list"
+      routerLinkActive="bg-secondary text-white"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="close()"
+      class="flex items-center gap-4 px-6 py-6 text-lg font-medium
+             text-gray-600 hover:bg-gray-100"
+    >
+      <i class="fa-solid fa-list text-2xl"></i>
+      Vist
+    </a>
+    <a
+      routerLink="/dashboard/patient-list"
+      routerLinkActive="bg-secondary text-white"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="close()"
+      class="flex items-center gap-4 px-6 py-6 text-lg font-medium
+             text-gray-600 hover:bg-gray-100"
+    >
+      <i class="fa-solid fa-list text-2xl"></i>
+      Patient List
+    </a>
+
+    <a
+      routerLink="/dashboard/billing"
+      routerLinkActive="bg-secondary text-white"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="close()"
+      class="flex items-center gap-4 px-6 py-6 text-lg font-medium
+             text-gray-600 hover:bg-gray-100"
+    >
+      <i class="fa-solid fa-box text-2xl"></i>
+      Packages
+    </a>
+
+    <a
+      routerLink="/dashboard/clients"
+      routerLinkActive="bg-secondary text-white"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="close()"
+      class="flex items-center gap-4 px-6 py-6 text-lg font-medium
+             text-gray-600 hover:bg-gray-100"
+    >
+      <i class="fa-solid fa-users text-2xl"></i>
+      Clients
+    </a>
+
+    <a
+      routerLink="/dashboard/subscription"
+      routerLinkActive="bg-secondary text-white"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="close()"
+      class="flex items-center gap-4 px-6 py-6 text-lg font-medium
+             text-gray-600 hover:bg-gray-100"
+    >
+      <i class="fa-solid fa-credit-card text-2xl"></i>
+      Subscription
+    </a>
+
+    <a
+      routerLink="/dashboard/my-templates"
+      routerLinkActive="bg-secondary text-white"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="close()"
+      class="flex items-center gap-4 px-6 py-6 text-lg font-medium
+             text-gray-600 hover:bg-gray-100"
+    >
+      <i class="fa-brands fa-buffer text-2xl"></i>
+      My Templates
+    </a>
+
+    <a
+      routerLink="/dashboard/templates"
+      routerLinkActive="bg-secondary text-white"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="close()"
+      class="flex items-center gap-4 px-6 py-6 text-lg font-medium
+             text-gray-600 hover:bg-gray-100"
+    >
+      <i class="fa-solid fa-file-lines text-2xl"></i>
+      Templates
+    </a>
+
+    <a
+      routerLink="/dashboard/common-codes"
+      routerLinkActive="bg-secondary text-white"
+      [routerLinkActiveOptions]="{ exact: false }"
+      (click)="close()"
+      class="flex items-center gap-4 px-6 py-6 text-lg font-medium
+             text-gray-600 hover:bg-gray-100"
+    >
+      <i class="fa-solid fa-code text-2xl"></i>
+      Common Codes
+    </a>
+
+  </nav>
+
+  <!-- LOGOUT -->
+  <div class="p-4 sm:p-2">
+    <button
+      (click)="logout()"
+      class="flex items-center justify-center gap-2 w-full text-red-500 font-medium"
+    >
+      <img src="images/logout.png" class="h-5 w-5" />
+      Log Out
+    </button>
+  </div>
+</aside>

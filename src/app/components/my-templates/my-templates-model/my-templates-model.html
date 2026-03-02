@@ -1,0 +1,91 @@
+<div
+  *ngIf="open"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-black/40"
+>
+  <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl p-6 relative">
+
+    <!-- CLOSE -->
+    <button
+      (click)="close.emit()"
+      class="absolute top-4 right-4 h-8 w-8 flex items-center justify-center rounded-full border hover:bg-gray-100"
+    >
+      ✕
+    </button>
+
+    <!-- TITLE -->
+    <h2 class="text-xl font-semibold mb-6">
+      {{
+        mode === 'edit'
+          ? 'Edit Template'
+          : mode === 'view'
+          ? 'View Template'
+          : 'Select Template'
+      }}
+    </h2>
+
+    <!-- FORM -->
+    <div class="grid grid-cols-2 gap-4 mb-4">
+
+      <div>
+        <label class="text-sm font-medium">Template Name</label>
+        <select
+          [(ngModel)]="data.name"
+          [disabled]="isReadonly"
+          [class.bg-gray-100]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-2 text-sm"
+        >
+          <option>Neurology</option>
+          <option>Cardiology</option>
+          <option>Urology</option>
+        </select>
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">Template Type</label>
+        <select
+          [(ngModel)]="data.type"
+          [disabled]="isReadonly"
+          [class.bg-gray-100]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-2 text-sm"
+        >
+          <option>System</option>
+          <option>Custom</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div>
+      <label class="text-sm font-medium">Template Description</label>
+      <textarea
+        rows="5"
+        [(ngModel)]="data.description"
+        [readonly]="isReadonly"
+        [class.bg-gray-100]="isReadonly"
+        class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-2 text-sm leading-relaxed"
+      ></textarea>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="flex justify-center gap-6 mt-6">
+
+      <button
+        *ngIf="mode !== 'view'"
+        (click)="onSubmit()"
+        class="px-12 py-2 rounded-lg bg-sky-500 text-white font-medium hover:bg-sky-600"
+      >
+        {{ mode === 'edit' ? 'Update' : 'Select' }}
+      </button>
+
+      <button
+        (click)="close.emit()"
+        class="px-12 py-2 rounded-lg bg-red-500 text-white font-medium hover:bg-red-600"
+      >
+        {{ mode === 'view' ? 'Close' : 'Cancel' }}
+      </button>
+
+    </div>
+
+  </div>
+</div>

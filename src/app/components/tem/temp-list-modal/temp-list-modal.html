@@ -1,0 +1,83 @@
+<div *ngIf="open" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+  <div class="relative bg-[#F5F7FA] w-full max-w-5xl mx-4 sm:mx-6 lg:mx-0
+            bg-white rounded-2xl px-4 sm:px-6 lg:px-8 py-6 overflow-y-auto max-h-[90vh]">
+
+    <!-- CLOSE -->
+    <button (click)="close.emit()" class="absolute top-3 right-3 sm:top-4 sm:right-4
+           h-9 w-9 flex items-center justify-center rounded-full border hover:bg-gray-100">
+      ✕
+    </button>
+
+    <!-- TITLE -->
+    <h2 class="text-lg sm:text-xl font-semibold mb-4 sm:mb-6">
+      Add New Template
+    </h2>
+
+    <!-- TOP FORM -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6">
+
+      <div>
+        <label class="text-sm font-medium">Template Name</label>
+        <input [(ngModel)]="form.name" [readonly]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-4 py-2 text-sm" />
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">Template Description</label>
+        <input [(ngModel)]="form.description" [readonly]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-4 py-2 text-sm" />
+      </div>
+
+      <div>
+        <label class="text-sm font-medium">Specialty</label>
+        <select [(ngModel)]="form.specialty" [disabled]="isReadonly"
+          class="mt-1 w-full rounded-lg border border-blue-400 px-4 py-2 text-sm">
+          <option value="">Select</option>
+          <option>Cardiology</option>
+          <option>Neurology</option>
+          <option>Urology</option>
+        </select>
+      </div>
+
+    </div>
+
+    <!-- SECTIONS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+
+      <div *ngFor="let section of form.sections; let i = index"
+        [ngClass]="{'sm:col-span-2': section.title === 'Past Medical History (PMH)'}">
+
+        <label class="text-sm font-medium flex flex-wrap items-center gap-2">
+          {{ section.title }}
+        </label>
+
+        <textarea [(ngModel)]="form.sections[i].description" [readonly]="isReadonly"
+          placeholder="Extract info and place here"
+          class="mt-1 w-full h-20 rounded-lg border border-blue-400 px-4 py-2 text-sm"></textarea>
+
+      </div>
+
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 mt-8">
+
+      <button *ngIf="mode !== 'view'" (click)="save()"
+        class="w-full sm:w-auto px-12 py-2 rounded-lg bg-sky-500 text-white font-medium hover:bg-sky-600">
+        Save
+      </button>
+
+      <button class="w-full sm:w-auto px-12 py-2 rounded-lg bg-green-500 text-white font-medium hover:bg-green-600">
+        View Sample
+      </button>
+
+      <button (click)="close.emit()"
+        class="w-full sm:w-auto px-12 py-2 rounded-lg bg-red-500 text-white font-medium hover:bg-red-600">
+        Cancel
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

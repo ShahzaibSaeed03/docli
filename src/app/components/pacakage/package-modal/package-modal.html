@@ -1,0 +1,85 @@
+<!-- BACKDROP -->
+<div *ngIf="open" class="fixed inset-0 z-50 flex items-center justify-center bg-black/40">
+    <!-- MODAL -->
+    <div class="w-full max-w-2xl bg-white rounded-2xl shadow-xl p-6 relative">
+
+        <!-- CLOSE -->
+        <button (click)="close.emit()"
+            class="absolute top-4 right-4 h-8 w-8 flex items-center justify-center rounded-full border hover:bg-gray-100">
+            ✕
+        </button>
+
+        <!-- TITLE -->
+        <h2 class="text-xl font-semibold mb-6">
+            {{ mode === 'add' ? 'Add New Package' : 'Edit Package' }}
+        </h2>
+
+        <!-- FORM -->
+        <div class="grid grid-cols-2  gap-4">
+
+            <div>
+                <label class="text-sm font-medium">Package ID</label>
+                <select [(ngModel)]="data.id"
+                    class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm focus:outline-none">
+                    <option>0125478</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="text-sm font-medium">Package Name</label>
+                <select [(ngModel)]="data.name" [disabled]="isReadonly" [class.bg-gray-100]="isReadonly"
+                    class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm focus:outline-none">
+                    <option>Prime +</option>
+                    <option>Prime</option>
+                    <option>Basic</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 col-span-2">
+
+                <div>
+                    <label class="text-sm font-medium">Monthly Price</label>
+                    <input type="number" [(ngModel)]="data.monthly" [disabled]="isReadonly"
+                        [class.bg-gray-100]="isReadonly"
+                        class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm" />
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium">Yearly Price</label>
+                    <input type="number" [(ngModel)]="data.yearly" [disabled]="isReadonly"
+                        [class.bg-gray-100]="isReadonly"
+                        class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm" />
+                </div>
+
+                <div>
+                    <label class="text-sm font-medium">Currency</label>
+                    <input [(ngModel)]="data.currency" [disabled]="isReadonly" [class.bg-gray-100]="isReadonly"
+                        class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm" />
+                </div>
+
+            </div>
+
+
+            <div class="col-span-2">
+                <label class="text-sm font-medium">Description</label>
+                <textarea [(ngModel)]="data.description" rows="2" [disabled]="isReadonly"
+                    [class.bg-gray-100]="isReadonly"
+                    class="mt-1 w-full rounded-lg border border-blue-400 px-3 py-3 text-sm"></textarea>
+            </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="flex justify-center gap-6 mt-6">
+            <button *ngIf="mode !== 'view'" (click)="onSubmit()"
+                class="px-10 py-2 rounded-lg bg-sky-500 text-white font-medium">
+                {{ mode === 'add' ? 'Add' : 'Update' }}
+            </button>
+
+            <button (click)="close.emit()"
+                class="px-10 py-2 rounded-lg bg-red-500 text-white font-medium hover:bg-red-600">
+                {{ mode === 'view' ? 'Close' : 'Cancel' }}
+            </button>
+        </div>
+
+    </div>
+</div>
